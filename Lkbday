@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday LK 🎉❤️</title>
+
+<style>
+/* Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Slab&display=swap');
+
+body {
+  margin:0;
+  padding:0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #ff0000, #0000ff);
+  color: black;
+  text-align:center;
+  overflow-x:hidden;
+  position:relative;
+}
+
+/* Floating hearts & kisses */
+.emoji {
+  position: fixed;
+  font-size: 20px;
+  animation: float 5s linear infinite;
+  opacity: 0.8;
+}
+
+@keyframes float {
+  0% {transform: translateY(-10vh) rotate(0deg);}
+  100% {transform: translateY(110vh) rotate(360deg);}
+}
+
+h1 {
+  font-size:3em;
+  font-weight:bold;
+  margin-top:20px;
+}
+
+#countdown {
+  font-size:1.5em;
+  margin:15px 0;
+}
+
+/* Cake */
+.cake {
+  position: relative;
+  width: 180px;
+  margin: 20px auto;
+}
+.cake-layer {
+  width: 180px;
+  height: 40px;
+  background: #ff9999;
+  border-radius:10px;
+  margin-bottom:5px;
+  box-shadow:0 0 10px #ff0000;
+}
+.candle {
+  width:10px;
+  height:30px;
+  background:yellow;
+  position:absolute;
+  top:-30px;
+  left:50%;
+  margin-left:-5px;
+  border-radius:2px;
+  cursor:pointer;
+}
+.flame {
+  width:12px;
+  height:12px;
+  background:orange;
+  border-radius:50%;
+  position:absolute;
+  top:-12px;
+  left:-1px;
+  animation:flicker 0.5s infinite alternate;
+}
+@keyframes flicker {
+  0% {transform: scale(1); opacity:1;}
+  50% {transform: scale(1.3); opacity:0.7;}
+  100% {transform: scale(1); opacity:1;}
+}
+
+/* Hidden message */
+#hiddenMsg {
+  display:none;
+  background: rgba(255,255,255,0.2);
+  border:2px solid black;
+  border-radius:15px;
+  padding:20px;
+  margin:20px auto;
+  width:90%;
+  text-align:left;
+  line-height:1.6;
+  font-size:1.1em;
+}
+
+/* Love note */
+#loveNote {
+  background: rgba(255,255,255,0.15);
+  border:2px solid black;
+  border-radius:15px;
+  padding:15px;
+  margin:10px auto;
+  width:85%;
+  font-size:1.1em;
+}
+
+/* Flip book */
+#flipbook {
+  width:90%;
+  max-width:500px;
+  margin:20px auto;
+  perspective:1000px;
+}
+.page {
+  width:100%;
+  height:200px;
+  background:white;
+  color:black;
+  border-radius:10px;
+  margin-bottom:10px;
+  transform-style:preserve-3d;
+  transition: transform 1s;
+  padding:15px;
+  box-sizing:border-box;
+  cursor:pointer;
+}
+.page.flipped {transform: rotateY(180deg);}
+.page-content {position:absolute; backface-visibility:hidden;}
+.page-back {transform: rotateY(180deg);}
+
+/* Stickers */
+.sticker {
+  width:50px;
+  height:50px;
+  position:absolute;
+}
+
+input[type="file"] {
+  margin:10px 0;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Floating emojis -->
+<div class="emoji" style="left:10%;">❤️</div>
+<div class="emoji" style="left:30%;">😘</div>
+<div class="emoji" style="left:50%;">❤️</div>
+<div class="emoji" style="left:70%;">😘</div>
+<div class="emoji" style="left:85%;">❤️</div>
+
+<h1>Happy Birthday LK ❤️</h1>
+<p id="countdown">Loading countdown...</p>
+
+
+<!-- Cake -->
+<div class="cake">
+  <div class="cake-layer"></div>
+  <div class="cake-layer"></div>
+  <div class="cake-layer"></div>
+  <div class="candle" onclick="blowCandle()"><div class="flame" id="flame"></div></div>
+</div>
+
+<!-- Hidden motivational message -->
+<button onclick="toggleMsg()">Click here for a special message ❤️</button>
+<div id="hiddenMsg">
+  <p>My love,I know how much of your heart you’ve poured into this GATE prep – every late night, every tired morning, every moment when you chose studying over rest. I see your effort even when you think no one notices, and I am so, so proud of you. You are not just preparing for an exam; you are building the life you dream about, step by step, page by page.There will be days when everything feels heavy, when questions don’t click and your mind feels blank. On those days, I want you to remember this: nothing that really matters is ever easy, and you’ve never been the kind of person who gives up halfway. Even when you doubt yourself, I believe in you – fully, stubbornly, without any conditions. You are capable, intelligent, and stronger than this one exam.If you’re reading this on a bad day, take a deep breath for me. Close your eyes, unclench your jaw, relax your shoulders. You are not behind. You are not failing. You are growing, learning, and moving forward, even if today feels slow. Progress is not always loud; sometimes it’s just you choosing to sit back down and try one more question.No matter what the result is, nothing will change the way I look at you. Your worth is not decided by marks, ranks, or cutoffs. It’s in your kindness, your patience, your determination, and the way you keep going even when it’s hard. I didn’t fall in love with your scorecard; I fell in love with you – the whole, imperfect, beautiful you.One day, you’ll look back at this phase and smile, proud that you didn’t quit. Until then, I’ll be right here: your safe place, your biggest cheerleader, your annoying reminder to drink water and sleep. Go chase your dream, my hardworking boy. GATE is tough, but you are tougher. And whatever happens, you will never have to face any of it alone – I’m always, always with you.” 💖💪❤️</p>
+</div>
+
+<!-- Love note -->
+<div id="loveNote">
+  My love for you grows stronger every day, turning ordinary moments into magic.
+You make my heart feel full and safe, like home wherever we are.
+With you, I've found my best friend, my adventure partner, and my forever.
+I love you endlessly, today and always—happy birthday, my everything. 💖
+</div>
+
+<!-- Flip book -->
+<div id="flipbook">
+  <div class="page" onclick="flip(this)">
+    <div class="page-content">"You're the best listener ever—my endless rants never bore you!".</div>
+    <div class="page-content page-back">I love how you appreciate me; it makes me feel so special daily.".</div>
+  </div>
+  <div class="page" onclick="flip(this)">
+    <div class="page-content">"Your loyalty is unmatched—you're my rock through everything.</div>
+    <div class="page-content page-back">"Your funny side is my favorite—always keeps me smiling big.</div>
+  </div>
+  <div class="page" onclick="flip(this)">
+    <div class="page-content">From third grade dreams to 3 years strong: You're my forever adventure.".</div>
+    <div class="page-content page-back">And finally,U are the best and u can achieve anything if u put ur heart into it</div>
+  </div>
+</div>
+
+<!-- Background music -->
+<audio autoplay loop>
+  <source src="https://files.catbox.moe/knlyme.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// Countdown Timer
+const birthday = new Date("Dec 15, 2025 00:00:00").getTime();
+function updateCountdown() {
+  const now = new Date().getTime();
+  const distance = birthday - now;
+  if(distance < 0){
+    document.getElementById('countdown').innerText = "🎉 It's your birthday! 🎉";
+    return;
+  }
+  const days = Math.floor(distance/(1000*60*60*24));
+  const hours = Math.floor((distance%(1000*60*60*24))/(1000*60*60));
+  const minutes = Math.floor((distance%(1000*60*60))/(1000*60));
+  const seconds = Math.floor((distance%(1000*60))/1000);
+  document.getElementById('countdown').innerText = `Countdown: ${days}d ${hours}h ${minutes}m ${seconds}s`;
+}
+setInterval(updateCountdown,1000);
+
+// Blow candle
+function blowCandle(){
+  document.getElementById('flame').style.display='none';
+}
+
+// Toggle hidden message
+function toggleMsg(){
+  const msg = document.getElementById('hiddenMsg');
+  msg.style.display = (msg.style.display==='none')?'block':'none';
+}
+
+// Flip book pages
+function flip(page){
+  page.classList.toggle('flipped');
+}
+
+// Upload photo
+function uploadPhoto(event){
+  const img = document.getElementById('ghibli');
+  img.src = URL.createObjectURL(event.target.files[0]);
+}
+
+</script>
+
+</body>
+<footer style="position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); font-family: Arial, sans-serif; font-size: 14px; color: #ff69b4; text-align: center; z-index: 1000; opacity: 0.9;">
+  Created with ❤️ by Mega
+</footer>
+</html>
